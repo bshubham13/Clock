@@ -1,26 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Clock</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
-  
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Clock — a cinematic timepiece</title>
+  <meta name="description" content="A premium 3D analog clock with a glass dial, gold accents, live date and a day/night theme that follows the real time." />
+  <meta name="theme-color" content="#04050a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0d1a'/%3E%3Ccircle cx='32' cy='32' r='28.5' fill='none' stroke='%23d8b46a' stroke-width='2'/%3E%3Cpath d='M32 15v17l11 6' fill='none' stroke='%23f7e0a6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-    <div class="container">
-        <div class="div1"></div>
-        <div class="div2"></div>
-        <div class="clock">
-            <div id="day"></div>
-            <div class="wrapper">
-                <div id="time"></div>
-                <div id="midday"></div>
-            </div>
-        </div>
-    </div>
+<body class="theme-night">
 
-    
-    <script src="script.js"></script>
+  <!-- ambient light: drifting gradient orbs + warm day wash -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb--a"></span>
+    <span class="orb orb--b"></span>
+    <span class="orb orb--c"></span>
+    <span class="backdrop__warm"></span>
+  </div>
+
+  <!-- floating dust particles -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="stage__inner" id="tilt">
+
+      <section class="clock" id="clock" role="img" aria-label="Analog clock">
+        <div class="clock__halo" aria-hidden="true"></div>
+
+        <div class="clock__bezel">
+          <div class="clock__face">
+            <div class="dial" id="dial" aria-hidden="true"></div>
+            <div class="hand hand--hour" id="hourHand" aria-hidden="true"></div>
+            <div class="hand hand--minute" id="minuteHand" aria-hidden="true"></div>
+            <div class="hand hand--second" id="secondHand" aria-hidden="true"></div>
+            <div class="hub" aria-hidden="true"></div>
+          </div>
+          <div class="clock__rim" aria-hidden="true"></div>
+        </div>
+
+        <div class="clock__sheen" id="sheen" aria-hidden="true"></div>
+      </section>
+
+      <section class="readout">
+        <p class="readout__brand">Chronos</p>
+        <p class="readout__time">
+          <span class="readout__digits" id="digitalTime">--:--:--</span>
+          <span class="readout__meridiem" id="meridiem">--</span>
+        </p>
+        <p class="readout__date" id="digitalDate">Loading date…</p>
+        <p class="readout__phase" id="phaseLabel">Night</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
